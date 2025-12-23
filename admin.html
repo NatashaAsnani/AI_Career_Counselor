@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - AI Career Counselor</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body { 
+            background: #f8f9fa; 
+            /* padding: 20px;  */
+        }
+        .stats-card { 
+            background: white; 
+            border-radius: 10px; 
+            padding: 20px; 
+            margin: 10px; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+        }
+        .user-card { 
+            border-left: 4px solid #007bff; 
+        }
+        .report-card { 
+            border-left: 4px solid #28a745; 
+        }
+        pre { 
+            max-height: 300px; 
+            overflow: auto; 
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm py-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+        <i class="fas fa-robot text-black me-2" style="font-size: 1.8rem;"></i>
+        <span style="font-size: 1.8rem;">AI Career Counselor</span>
+      </a>
+      
+      <div class="d-flex align-items-center">
+        <!-- Only visible to admin -->
+        <a id="adminBtn" class="btn btn-outline-dark btn-sm ms-2 d-none">
+          <i class="bi bi-shield-check"></i> Admin
+        </a>
+      </div>
+    </div>
+  </nav>
+
+    <div class="container">
+        <h1 class="mb-5 text-center mt-5"><i class="bi bi-speedometer2"></i> Admin Dashboard</h1>
+        
+        <!-- Stats Row -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stats-card text-center">
+                    <h3 id="totalUsers">0</h3>
+                    <p class="text-muted">Total Users</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card text-center">
+                    <h3 id="totalReports">0</h3>
+                    <p class="text-muted">Total Reports</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card text-center">
+                    <h3 id="activeSession">-</h3>
+                    <p class="text-muted">Active Session</p>
+                </div>
+            </div>
+            <div class="col-md-3 my-5">
+                <div class="clear-data text-center ">
+                    <button class="btn btn-danger" onclick="clearAllData()">
+                        <i class="bi bi-trash"></i> Clear All Reports
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mb-3" id="adminTabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-bs-toggle="tab" href="#users">Users</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#reports">All Reports</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#session">Current Session</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-bs-toggle="tab" href="#raw">Raw Data</a>
+            </li>
+        </ul>
+        
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- Users Tab -->
+            <div class="tab-pane fade show active" id="users">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="bi bi-people"></i> Registered Users</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="usersList"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reports Tab -->
+            <div class="tab-pane fade" id="reports">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="bi bi-file-text"></i> All Career Reports</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="reportsList"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Session Tab -->
+            <div class="tab-pane fade" id="session">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="bi bi-person-check"></i> Current Session</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="sessionData"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Raw Data Tab -->
+            <div class="tab-pane fade" id="raw">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="bi bi-code"></i> Raw localStorage Data</h5>
+                    </div>
+                    <div class="card-body">
+                        <pre id="rawData"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Refresh Button -->
+        <div class="text-center mt-4">
+            <button class="btn btn-primary" onclick="loadAllData()">
+                <i class="bi bi-arrow-clockwise"></i> Refresh Data
+            </button>
+            <button class="btn btn-success" onclick="exportData()">
+                <i class="bi bi-download"></i> Export as JSON
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+  <footer class="bg-white border-top py-4 mt-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <a href="index.html" class="text-decoration-none d-flex align-items-center mb-3">
+            <i class="fas fa-robot text-black me-2"></i>
+            <span class="fw-bold text-black">AI Career Counselor</span>
+          </a>
+          <p class="text-muted small mb-0">
+            Helping students find their perfect career path through AI-powered guidance.
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="mb-2">
+            <a href="dashboard.html" class="text-muted text-decoration-none me-3">Dasboard</a>
+            <a href="viewhistory.html" class="text-muted text-decoration-none me-3">History</a>
+            <a href="form.html" class="text-muted text-decoration-none me-3">Assessment</a>
+          </div>
+          <p class="text-muted small mb-0">
+            © 2025 AI Career Counselor.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Load all data on page load
+        document.addEventListener('DOMContentLoaded', loadAllData);
+        
+        function loadAllData() {
+            loadUsers();
+            loadAllReports();
+            loadSession();
+            loadRawData();
+            updateStats();
+        }
+        
+        function loadUsers() {
+            const users = JSON.parse(localStorage.getItem("users") || "[]");
+            let html = `<p>Total Users: ${users.length}</p>`;
+            
+            if(users.length > 0) {
+                html += `<div class="row">`;
+                users.forEach((user, index) => {
+                    html += `
+                    <div class="col-md-6 mb-3">
+                        <div class="user-card card">
+                            <div class="card-body">
+                                <h6>${user.name}</h6>
+                                <p class="mb-1"><small>Email: ${user.email}</small></p>
+                                <p class="mb-1"><small>Joined: ${new Date(user.createdAt || Date.now()).toLocaleDateString()}</small></p>
+                                <button class="btn btn-sm btn-outline-info mt-2" onclick="viewUserReports('${user.email}')">
+                                    View Reports
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+                html += `</div>`;
+            } else {
+                html += `<p class="text-muted">No users registered yet.</p>`;
+            }
+            
+            document.getElementById("usersList").innerHTML = html;
+        }
+        
+        function loadAllReports() {
+            const users = JSON.parse(localStorage.getItem("users") || "[]");
+            let allReports = [];
+            let html = "";
+            
+            users.forEach(user => {
+                const userKey = `reports_${user.email}`;
+                const reports = JSON.parse(localStorage.getItem(userKey) || "[]");
+                allReports = allReports.concat(reports.map(r => ({...r, userEmail: user.email, userName: user.name})));
+            });
+            
+            document.getElementById("totalReports").textContent = allReports.length;
+            
+            if(allReports.length > 0) {
+                html += `<p>Total Reports: ${allReports.length}</p>`;
+                html += `<div class="row">`;
+                allReports.forEach((report, index) => {
+                    html += `
+                    <div class="col-md-6 mb-3">
+                        <div class="report-card card">
+                            <div class="card-body">
+                                <h6>${report.title}</h6>
+                                <p class="mb-1"><small>User: ${report.name} (${report.userEmail})</small></p>
+                                <p class="mb-1"><small>Field: ${report.category}</small></p>
+                                <p class="mb-1"><small>Date: ${new Date(report.date).toLocaleString()}</small></p>
+                                <button class="btn btn-sm btn-outline-success mt-2" onclick="viewReportDetails(${index})">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>`;
+                });
+                html += `</div>`;
+            } else {
+                html += `<p class="text-muted">No reports generated yet.</p>`;
+            }
+            
+            document.getElementById("reportsList").innerHTML = html;
+        }
+        
+        function loadSession() {
+            const session = JSON.parse(localStorage.getItem("session") || "null");
+            let html = "";
+            
+            if(session) {
+                html += `
+                <div class="alert alert-info">
+                    <h6>Currently Logged In</h6>
+                    <p><strong>Name:</strong> ${session.name}</p>
+                    <p><strong>Email:</strong> ${session.email}</p>
+                </div>`;
+                document.getElementById("activeSession").textContent = session.name;
+            } else {
+                html += `<p class="text-muted">No active session.</p>`;
+                document.getElementById("activeSession").textContent = "None";
+            }
+            
+            document.getElementById("sessionData").innerHTML = html;
+        }
+        
+        function loadRawData() {
+            let allData = {};
+            for(let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                try {
+                    allData[key] = JSON.parse(localStorage.getItem(key));
+                } catch {
+                    allData[key] = localStorage.getItem(key);
+                }
+            }
+            
+            document.getElementById("rawData").textContent = JSON.stringify(allData, null, 2);
+        }
+        
+        function updateStats() {
+            const users = JSON.parse(localStorage.getItem("users") || "[]");
+            document.getElementById("totalUsers").textContent = users.length;
+        }
+        
+        function viewUserReports(email) {
+            const userKey = `reports_${email}`;
+            const reports = JSON.parse(localStorage.getItem(userKey) || "[]");
+            alert(`${email} has ${reports.length} reports. Check Raw Data tab for details.`);
+        }
+        
+        function viewReportDetails(index) {
+            // Get all reports
+            const users = JSON.parse(localStorage.getItem("users") || "[]");
+            let allReports = [];
+            users.forEach(user => {
+                const userKey = `reports_${user.email}`;
+                const reports = JSON.parse(localStorage.getItem(userKey) || "[]");
+                allReports = allReports.concat(reports.map(r => ({...r, userEmail: user.email, userName: user.name})));
+            });
+            
+            if(allReports[index]) {
+                const report = allReports[index];
+                alert(`Report Details:\n\nTitle: ${report.title}\nUser: ${report.userName}\nField: ${report.category}\nDate: ${new Date(report.date).toLocaleString()}\n\nCheck Raw Data tab for complete data.`);
+            }
+        }
+        
+        function clearAllData() {
+    const choice = prompt(
+        "What to delete?\n\n" +
+        "1. ALL REPORTS ONLY (keep users)\n" +
+        "2. ALL DATA including users\n" +
+        "3. Current session only\n\n" +
+        "Enter 1, 2 or 3:"
+    );
+    
+    if(choice === "1") {
+        if(confirm("Delete ALL reports from ALL users?")) {
+            const users = JSON.parse(localStorage.getItem("users") || "[]");
+            
+            // Delete reports for each user
+            users.forEach(user => {
+                localStorage.removeItem(`reports_${user.email}`);
+            });
+            
+            // Clear any other report-related data
+            const keysToRemove = ['session', 'vh_index', 'vh_email', 'last_vh_index', 'last_vh_email'];
+            keysToRemove.forEach(key => localStorage.removeItem(key));
+            
+            alert(`Reports deleted for ${users.length} users.`);
+        }
+    } 
+    else if(choice === "2") {
+        if(confirm("DELETE EVERYTHING? All users, reports, everything will be lost!")) {
+            localStorage.clear();
+            alert("All data cleared!");
+        }
+    }
+    else if(choice === "3") {
+        localStorage.removeItem("session");
+        alert("Session cleared!");
+    }
+    
+    loadAllData();
+}
+        
+        function exportData() {
+            let allData = {};
+            for(let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                try {
+                    allData[key] = JSON.parse(localStorage.getItem(key));
+                } catch {
+                    allData[key] = localStorage.getItem(key);
+                }
+            }
+            
+            const dataStr = JSON.stringify(allData, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            const exportFileDefaultName = 'career-counselor-data.json';
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+        }
+    </script>
+</body>
+</html>

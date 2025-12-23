@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Results - AI Career Counselor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+<body class="bg-light">
+  <nav class="navbar navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+        <i class="fas fa-robot text-black me-2" style="font-size: 1.8rem;"></i>
+        <span style="font-size: 1.8rem;">AI Career Counselor</span>
+      </a>
+      <div>
+        <a href="profile.html" class="btn btn-outline-success btn-sm me-2">
+          <i class="fas fa-user"></i> Profile
+        </a>
+        <a href="dashboard.html" class="btn btn-outline-secondary btn-sm">Back to Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <h4 class="mb-3 fw-bold">Your Personalized Career Recommendations</h4>
+            
+            <div class="results-container">
+                <!-- LEFT SIDEBAR - PROFILE SUMMARY -->
+                <div class="profile-sidebar">
+                    <h5><i class="bi bi-person-badge"></i> Student Profile</h5>
+                    <div id="profileSummary"></div>
+                </div>
+                
+                <!-- RIGHT SIDE - RECOMMENDATIONS -->
+                <div class="recommendations-main">
+                    <h5 class="mb-3 fw-bold"> Recommended Careers</h5>
+                    <div id="recoList" class="mb-4"></div>
+                    
+                    <h5 class="mb-3 fw-bold">Roadmap (Suggested next steps)</h5>
+                    <div id="roadmapList" class="mb-3"></div>
+
+                    <div class="mt-4">
+                      <h5 class="mb-3 fw-bold"> Career Roadmap Timeline</h5>
+                      <div class="chart-container" style="position: relative; height:300px;">
+                        <canvas id="roadmapChart"></canvas>
+                      </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                      <!-- Save button - will be hidden if viewing saved report -->
+                      <button id="saveReport" class="btn btn-success">
+                          <i class="bi bi-save"></i> Save Report to History
+                      </button>
+                      <a id="newAssess" href="form.html" class="btn btn-secondary ms-2">
+                          <i class="bi bi-plus-circle"></i> New Assessment
+                      </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+  <footer class="bg-white border-top py-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-6">
+          <a href="index.html" class="text-decoration-none d-flex align-items-center mb-3">
+            <i class="fas fa-robot text-black me-2"></i>
+            <span class="fw-bold text-black">AI Career Counselor</span>
+          </a>
+          <p class="text-muted small mb-0">
+            Helping students find their perfect career path through AI-powered guidance.
+          </p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="mb-2">
+            <a href="dashboard.html" class="text-muted text-decoration-none me-3">Dasboard</a>
+            <a href="viewhistory.html" class="text-muted text-decoration-none me-3">History</a>
+            <a href="form.html" class="text-muted text-decoration-none me-3">Assessment</a>
+          </div>
+          <p class="text-muted small mb-0">
+            © 2025 AI Career Counselor.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function() {
+    const saveBtn = document.getElementById('saveReport');
+    if (saveBtn) {
+        
+        saveBtn.onclick = function() {
+            console.log("Save button clicked!");
+            
+            // Get current session
+            const session = JSON.parse(localStorage.getItem("session") || "null");
+            if (!session) {
+                alert("Please login to save report.");
+                return false;
+            }
+            
+            // Get current report
+            const currentReport = JSON.parse(localStorage.getItem("currentAssessment") || "null");
+            if (!currentReport) {
+                alert("No report found to save.");
+                return false;
+            }
+            
+            // Save to user's history
+            const userReportsKey = `reports_${session.email}`;
+            const all = JSON.parse(localStorage.getItem(userReportsKey) || "[]");
+            all.push(currentReport);
+            localStorage.setItem(userReportsKey, JSON.stringify(all));
+            
+            alert("Report saved to history!");
+            
+            // Hide button
+            this.style.display = "none";
+            this.classList.add('d-none');
+            
+            return false;
+        };
+    }
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/script.js" defer></script>
+</body>
+</html>

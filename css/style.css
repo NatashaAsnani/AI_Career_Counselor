@@ -1,0 +1,335 @@
+body{
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+    
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+
+.main-card {
+    border-radius: 12px;
+    width: 700px;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    margin: 0 auto;
+    
+}
+
+.main-card2 {
+    border-radius: 12px;
+    width: 700px;
+    border: none;
+    padding: 30px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    margin: 0 auto;
+}
+  
+#historyList{
+    padding: 10px;
+}
+.navbar-brand { 
+    font-size: 20px; 
+}
+
+.reco-card { 
+    background: #e9f7ef; 
+    padding: 12px; 
+    border-left:4px solid #28a745; 
+    border-radius:6px; 
+    margin-bottom:8px; 
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+/* Error messages */
+.error-message {
+  color: #dc3545;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.valid-message {
+  color: #28a745;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Password strength indicator */
+.password-strength {
+    height: 4px;
+    border-radius: 2px;
+    margin-top: 5px;
+    transition: all 0.3s ease;
+}
+
+.strength-weak {
+    background-color: #dc3545;
+    width: 25%;
+}
+
+.strength-medium {
+    background-color: #ffc107;
+    width: 50%;
+}
+
+.strength-strong {
+    background-color: #28a745;
+    width: 100%;
+}
+
+/* Error message styling */
+.error-text {
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+
+/* Password toggle eye button */
+.input-group .btn-outline-secondary {
+    border-color: #ced4da;
+    border-left: none;
+}
+
+.input-group .btn-outline-secondary:hover {
+    color: #208438;
+    background-color: #e9ecef;
+    border-color: #ced4da;
+}
+
+.input-group .btn-outline-secondary:focus {
+    box-shadow: none;
+}
+
+/* Make sure input group looks consistent */
+.input-group .form-control {
+    border-right: none;
+}
+
+.input-group .form-control:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.input-group .form-control:focus + .btn-outline-secondary {
+    border-color: #86b7fe;
+}
+
+form input:focus, form select:focus, form textarea:focus{
+    box-shadow: none !important;
+    outline:  none !important;
+}
+
+/* Ensure error message is below input, not beside it */
+#password-error, #confirm-password-error, #login-password-error {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.input-group .btn-outline-secondary {
+  height: 45px;
+}
+
+/* Error message - always same height */
+.error-text {
+  font-size: 0.875rem;
+  display: block !important;
+  width: 100% !important;
+  /* min-height: 20px; */
+  /* margin-top: 5px; */
+}
+
+/* Password strength bar */
+.password-strength {
+  height: 4px;
+  border-radius: 2px;
+  /* margin-top: 5px; */
+  /* margin-bottom: 5px; */
+}
+
+/* Help text */
+.form-text.text-muted {
+  font-size: 0.875rem;
+  /* margin-top: 5px; */
+  display: block;
+}
+
+
+/* Profile Page */
+.profile-avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-avatar i {
+  transition: transform 0.3s;
+}
+
+.profile-avatar i:hover {
+  transform: scale(1.1);
+}
+
+/* Modal styles */
+.modal-backdrop {
+  z-index: 1040;
+}
+
+.modal {
+  z-index: 1050;
+}
+
+/* Results page */
+.results-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.profile-sidebar {
+    flex: 0 0 300px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 25px;
+    /* border-left: 5px solid #007bff; */
+    border-left: 5px solid #208438;
+
+}
+
+.recommendations-main {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Profile sidebar */
+.profile-sidebar{
+  height: fit-content !important;
+}
+
+.profile-sidebar h5 {
+    color: #208438;
+    border-bottom: 2px solid #208438;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.profile-item {
+    margin-bottom: 15px;
+}
+
+.profile-label {
+    font-weight: 600;
+    color: #495057;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.profile-value {
+    color: #212529;
+    font-size: 1rem;
+}
+
+/* Goals and skills */
+.profile-section {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #dee2e6;
+}
+
+/* Recommendations  */
+.reco-card {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.reco-card strong {
+    color: #208438;
+    font-size: 1.1rem;
+}
+
+
+/* Hide save button when viewing saved reports */
+.hide-save-btn #saveReport {
+    display: none !important;
+}
+
+
+/* Chart */
+.chart-container {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Roadmap step cards */
+.roadmap-step {
+  background: #f8f9fa;
+  border-left: 4px solid #007bff;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+
+.roadmap-step-number {
+  display: inline-block;
+  background: #007bff;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 30px;
+  margin-right: 10px;
+  font-weight: bold;
+}
+
+.roadmap-step-title {
+  font-weight: 600;
+  color: #495057;
+}
+
+.roadmap-step-detail {
+  color: #6c757d;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+ #roadmapChart {
+      max-height: 300px !important;
+      width: 100% !important;
+    }
+.chart-wrapper {
+      height: 300px;
+      position: relative;
+    }
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .results-container {
+      flex-direction: column;
+  }
+  
+  .profile-sidebar {
+      flex: 0 0 auto;
+  }
+}
